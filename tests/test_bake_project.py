@@ -445,9 +445,9 @@ def test_user_or_organization_pages_have_no_baseurl(cookies: Cookies) -> None:
         pages_site_type="user_or_organization",
     )
     config = _load_yaml(project_path / "_config.yml")
-    assert config["url"] == "https://jcook3701.github.io"
+    assert config["url"] == "https://example-owner.github.io"
     assert config["baseurl"] == ""
-    assert config["github_io_url"] == "https://jcook3701.github.io"
+    assert config["github_io_url"] == "https://example-owner.github.io"
     assert not (project_path / "CNAME").exists()
 
 
