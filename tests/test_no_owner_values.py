@@ -72,9 +72,10 @@ def leaks(*roots: Path) -> list[str]:
                 found.append(name)
             if not path.is_file():
                 continue
-            # Where this repository itself lies on the disk is the tester's own business.
+            # Where this repository lies on the disk, and where a project was made, is the
+            # tester's own business: pytest names its temporary folder after the user.
             text = path.read_text(encoding="utf-8", errors="replace")
-            text = text.replace(str(ROOT), "").casefold()
+            text = text.replace(str(ROOT), "").replace(str(root.parent), "").casefold()
             for number, line in enumerate(text.splitlines(), 1):
                 kept = line.replace(author, "") if NOTICE in line else line
                 if any(value in kept for value in values):
@@ -108,6 +109,17 @@ def test_project_names_its_own_maker(tmp_path: Path) -> None:
 def test_default_answers_are_neutral(tmp_path: Path) -> None:
     """Who presses Enter at every question gets example values."""
     assert leaks(bake(tmp_path, {})) == []
+
+
+def test_the_folder_a_project_is_made_in_does_not_count(tmp_path: Path) -> None:
+    """On the owner's own computer the temporary folder holds the owner's user name."""
+    answers = json.loads((ROOT / RECORD).read_text())
+    user = answers["github_username"].rstrip("0123456789")
+    folder = tmp_path / f"pytest-of-{user}"
+    folder.mkdir()
+    project = bake(folder, CUSTOMER)
+    assert str(folder) in (project / "docs/cookiecutter_input.json").read_text()
+    assert leaks(project) == []
 
 
 def test_nothing_handed_on_names_the_owner() -> None:
