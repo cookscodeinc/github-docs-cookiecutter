@@ -549,9 +549,6 @@ Develop
 
 * updates to project Makefiles and Gemfile.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Develop (#12)
 
 * updated linting to avoid spiderwebing problems.  turned this into an actual python project with easy local testing.  updated ci/cd.  more to come.
@@ -582,18 +579,12 @@ Co-authored-by: jcook3701 <jcook3701@gmail.com>
 
 * feat(build): CI/CD updates and major updates to use pre-commit, codespell, deptry, & pip-audit. Also setup configuration for git-cliff chanagelog generation.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Feat 01 (#13)
 
 * feat(build): Updates to Makefile for changelog generation and future tag generation.
 
 * docs(update): Updates to readme to make project easier for future users.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Merge pull request #14 from jcook3701/develop
 
 Feat 01 (#13)
@@ -609,9 +600,6 @@ Feat 01 (#13)
 
 * build(makefile): Updates to makefile build.
 
----------
-
-Co-authored-by: jcook3701 <jcook3701@gmail.com>
 - Merge pull request #16 from jcook3701/develop
 
 Develop
