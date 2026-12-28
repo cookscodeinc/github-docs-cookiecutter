@@ -59,11 +59,11 @@ The **{{ site.title }}** is used to maintain documentation for the following pro
 * **[Nutri-Matic](https://github.com/jcook3701/nutri-matic)**
 
 **Ansible Projects:**
-* **[jcook3701.docker](https://github.com/jcook3701/jcook3701.docker)** Ansible Galaxy collection used to install docker packages.
-* **[jcook3701.flatpak](https://github.com/jcook3701/jcook3701.flatpak)** Ansible Galaxy collection used to install flatpak packages.
-* **[jcook3701.pkgs](https://github.com/jcook3701/jcook3701.pkgs)** Ansible Galaxy collection used to install system (Debian, Ubuntu, RHEL) packages.
-* **[jcook3701.source](https://github.com/jcook3701/jcook3701.source)** Ansible Galaxy collection used to install packages from source code.
-* **[jcook3701.snap](https://github.com/jcook3701/jcook3701.snap)** Ansible Galaxy collection used to install snap packages.
+* **[cookscodeinc.docker](https://github.com/cookscodeinc/cookscodeinc.docker)** Ansible Galaxy collection used to install docker packages.
+* **[cookscodeinc.flatpak](https://github.com/cookscodeinc/cookscodeinc.flatpak)** Ansible Galaxy collection used to install flatpak packages.
+* **[cookscodeinc.pkgs](https://github.com/cookscodeinc/cookscodeinc.pkgs)** Ansible Galaxy collection used to install system (Debian, Ubuntu, RHEL) packages.
+* **[cookscodeinc.source](https://github.com/cookscodeinc/cookscodeinc.source)** Ansible Galaxy collection used to install packages from source code.
+* **[cookscodeinc.snap](https://github.com/cookscodeinc/cookscodeinc.snap)** Ansible Galaxy collection used to install snap packages.
 
 ***
 

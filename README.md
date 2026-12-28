@@ -144,11 +144,11 @@ The <strong>github-docs-cookiecutter</strong> is used to maintain documentation 
 
 <p><strong>Ansible Projects:</strong></p>
 <ul>
-  <li><strong><a href="https://github.com/jcook3701/jcook3701.docker">jcook3701.docker</a></strong> Ansible Galaxy collection used to install docker packages.</li>
-  <li><strong><a href="https://github.com/jcook3701/jcook3701.flatpak">jcook3701.flatpak</a></strong> Ansible Galaxy collection used to install flatpak packages.</li>
-  <li><strong><a href="https://github.com/jcook3701/jcook3701.pkgs">jcook3701.pkgs</a></strong> Ansible Galaxy collection used to install system (Debian, Ubuntu, RHEL) packages.</li>
-  <li><strong><a href="https://github.com/jcook3701/jcook3701.source">jcook3701.source</a></strong> Ansible Galaxy collection used to install packages from source code.</li>
-  <li><strong><a href="https://github.com/jcook3701/jcook3701.snap">jcook3701.snap</a></strong> Ansible Galaxy collection used to install snap packages.</li>
+  <li><strong><a href="https://github.com/cookscodeinc/cookscodeinc.docker">cookscodeinc.docker</a></strong> Ansible Galaxy collection used to install docker packages.</li>
+  <li><strong><a href="https://github.com/cookscodeinc/cookscodeinc.flatpak">cookscodeinc.flatpak</a></strong> Ansible Galaxy collection used to install flatpak packages.</li>
+  <li><strong><a href="https://github.com/cookscodeinc/cookscodeinc.pkgs">cookscodeinc.pkgs</a></strong> Ansible Galaxy collection used to install system (Debian, Ubuntu, RHEL) packages.</li>
+  <li><strong><a href="https://github.com/cookscodeinc/cookscodeinc.source">cookscodeinc.source</a></strong> Ansible Galaxy collection used to install packages from source code.</li>
+  <li><strong><a href="https://github.com/cookscodeinc/cookscodeinc.snap">cookscodeinc.snap</a></strong> Ansible Galaxy collection used to install snap packages.</li>
 </ul>
 
 <hr />
