@@ -1,4 +1,5 @@
 {% import "vars/main.j2" as cfg with context %}
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
 # {{ cfg.markdown.title }}
 
 [![License](https://img.shields.io/github/license/{{ cfg.values.repository }})]({{ cfg.values.license_url }})
@@ -164,10 +165,9 @@ For native development with Ruby 3.3, use `make ruby-install` and
 
 Issues and pull requests are welcome in the [GitHub repository]({{ cfg.values.repo_url }}).
 
-## License
-
-{{ cfg.markdown.copyright }}
-
-This project is licensed under the **{{ cfg.markdown.license }} License**. See the [LICENSE]({{ cfg.values.license_url }}) file for the full license text.
-
-SPDX-License-Identifier: {{ cfg.values.license }}
+{# The site's README is not beside LICENSE.md, so the link names it in full. #}
+{{ license_macros.readme.create(
+  cfg.values.license,
+  cfg.markdown.copyright,
+  cfg.values.company,
+  cfg.values.email) | replace('](LICENSE.md)', '](' ~ cfg.values.license_url ~ ')') -}}

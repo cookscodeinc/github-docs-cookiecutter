@@ -749,3 +749,26 @@ def test_lint_targets_render_once(tmp_path: Path) -> None:
     assert result.stdout.count("--no-input --output-dir") == 1
     for command in ("djlint", "ruff", "tomllint", "yamllint", "StrictEnvironment"):
         assert command in result.stdout
+
+
+def test_commercial_licence_choice(cookies: Cookies) -> None:
+    """The README and the footer name the commercial licence, and other choices read as before."""
+    licence = "Cook's Code, Inc. Source Code Commercial Licence"
+    root = _bake(
+        cookies,
+        license="LicenseRef-CooksCodeInc-Source-Code-Commercial",
+        theme="just-the-docs/just-the-docs@v0.12.0",
+    )
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert f"licensed under the **{licence}** (see [LICENSE.md](https://" in readme
+    assert f">{licence}</a>." in (root / "_config.yml").read_text(encoding="utf-8")
+    offer = "commercial licence from Cook's Code, Inc.: contact@example.invalid."
+    company = {"company": "Cook's Code, Inc.", "email": "contact@example.invalid"}
+    for choice, offered in (("AGPL-3.0-or-later", True), ("MIT", False)):
+        root = _bake(cookies, license=choice, theme="just-the-docs/just-the-docs@v0.12.0", **company)
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        assert f"licensed under the **{choice} License**." in readme
+        assert (offer in readme) == offered
+        assert f">{choice} license</a>." in (root / "_config.yml").read_text(
+            encoding="utf-8"
+        )
