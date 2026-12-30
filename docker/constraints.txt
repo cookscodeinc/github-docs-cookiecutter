@@ -59,7 +59,7 @@ json5==0.17.3
 levenshtein==0.27.5
 librt==0.17.0
 license-expression==30.4.4
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
 markupsafe==3.0.4
 mdurl==0.1.2
 msgpack==1.2.4
