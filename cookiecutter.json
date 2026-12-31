@@ -1,0 +1,96 @@
+{
+  "project_name": "github-docs-cookiecutter",
+  "project_slug": "{{ cookiecutter.project_name | slugify }}",
+  "site_type": [
+    "documentation",
+    "company",
+    "blog",
+    "portfolio",
+    "landing_page"
+  ],
+  "pages_site_type": [
+    "project",
+    "user_or_organization"
+  ],
+  "custom_domain": "",
+  "company": null,
+  "author": "Example Author",
+  "email": "author@example.com",
+  "formspree_form_path": "",
+  "version": "0.1.0",
+  "timezone": [
+    "America/Los_Angeles"
+  ],
+  "license": [
+    "AGPL-3.0-or-later",
+    "AGPL-3.0-only",
+    "Apache-2.0",
+    "GPL-3.0-or-later",
+    "GPL-3.0-only",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "0BSD",
+    "MIT",
+    "Unlicense",
+    "LicenseRef-CooksCodeInc-Source-Code-Commercial"
+  ],
+  "contribution_model": [
+    "CLA",
+    "DCO"
+  ],
+  "publication_year": "2025",
+  "current_year": "{% now 'local', '%Y' %}",
+  "__year_range": "{% if cookiecutter.publication_year == cookiecutter.current_year %}{{ cookiecutter.current_year }}{% else %}{{ cookiecutter.publication_year }}-{{ cookiecutter.current_year }}{% endif %}",
+  "copyright": "Copyright (c) {{ cookiecutter.__year_range }}, {{ cookiecutter.author }}",
+  "description": "Cookiecutter documentation for future project Github Wiki Pages.",
+  "ga_tracking": "",
+  "website_quality_checks": ["disabled", "enabled"],
+  "cloudflare_recovery": ["disabled", "enabled"],
+  "github_org": null,
+  "github_username": "example-owner",
+  "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
+  "twitter_username": "",
+  "linkedin_usercode": "",
+  "buymeacoffee_username": "",
+  "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+  "theme": [
+    "just-the-docs/just-the-docs@v0.12.0",
+    "just-the-docs/just-the-docs@v0.11.0",
+    "pmarsceill/just-the-docs",
+    "carlosperate/jekyll-theme-rtd",
+    "alshedivat/al-folio",
+    "poole/lanyon",
+    "zerostaticthemes/jekyll-serif-theme",
+    "mmistakes/minimal-mistakes",
+    "raviriley/agency-jekyll-theme",
+    "CloudCannon/hydra-jekyll-template",
+    "emilbaehr/automatic-app-landing-page",
+    "LeNPaul/Millennial"
+  ],
+  "template_type": [
+    "ansible",
+    "c/c++",
+    "cookiecutter",
+    "python",
+    "ros2",
+    "typescript",
+    "rust",
+    "ruby",
+    "documentation"
+  ],
+  "_default_branch": "main",
+  "_is_sub_template": true,
+  "_copy_without_render": [
+    "_includes/*"
+  ],
+  "_extensions": [
+      "jinja2.ext.do",
+      "jinja2.ext.loopcontrols",
+      "jinja2_time.TimeExtension",
+      "cookiecutter_template_source.TemplateSourceExtension"
+  ],
+  "_jinja2_env_vars": {
+    "lstrip_blocks": true,
+    "trim_blocks": true
+  }
+}

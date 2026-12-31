@@ -1,0 +1,173 @@
+{% import "vars/main.j2" as cfg with context %}
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+# {{ cfg.markdown.title }}
+
+[![License](https://img.shields.io/github/license/{{ cfg.values.repository }})]({{ cfg.values.license_url }})
+[![Deploy website]({{ cfg.values.repo_url }}/actions/workflows/pages.yml/badge.svg)]({{ cfg.values.repo_url }}/actions/workflows/pages.yml)
+
+**Author:** {{ cfg.markdown.author }}
+**Version:** {{ cfg.markdown.version }}
+**Website:** [{{ cfg.values.github_io_url }}]({{ cfg.values.github_io_url }})
+
+## Overview
+
+{{ cfg.markdown.description }}
+
+{% if cfg.values.site_type == "documentation" %}
+## Getting started
+
+- [Requirements]({{ cfg.values.github_io_url }}/manual/setup-guide/requirements)
+- [Installation guide]({{ cfg.values.github_io_url }}/manual/introduction/installation-guide)
+
+## Documentation
+
+The complete {{ cfg.markdown.title }} documentation is available on the [project website]({{ cfg.values.github_io_url }}).
+{% elif cfg.values.site_type == "company" %}
+## Company
+
+- [About]({{ cfg.values.github_io_url }}/about/)
+- [Services]({{ cfg.values.github_io_url }}/services/)
+- [Projects]({{ cfg.values.github_io_url }}/projects/)
+- [Team]({{ cfg.values.github_io_url }}/team/)
+- [Contact]({{ cfg.values.github_io_url }}/contact/)
+{% elif cfg.values.site_type == "blog" %}
+## Blog
+
+- [Latest posts]({{ cfg.values.github_io_url }})
+- [Archive]({{ cfg.values.github_io_url }}/archive/)
+- [Categories]({{ cfg.values.github_io_url }}/categories/)
+{% elif cfg.values.site_type == "portfolio" %}
+## Portfolio
+
+See featured projects on the [portfolio website]({{ cfg.values.github_io_url }}) or browse [GitHub]({{ cfg.values.github_profile_url }}).
+{% elif cfg.values.site_type == "landing_page" %}
+## Product
+
+- [Features]({{ cfg.values.github_io_url }}/features/)
+- [Contact]({{ cfg.values.github_io_url }}/contact/)
+{% endif %}
+
+{% if cfg.selection_supported and cfg.theme.family == "agency" %}
+## Agency contact form
+
+{% if cfg.values.formspree_form_path %}
+The homepage contact form submits through Formspree path `{{ cfg.markdown.formspree_form_path }}`.
+{% else %}
+No Formspree form path was configured, so the homepage shows a working email link instead of an inactive form. Add `formspree_form_path: "f/your-form-id"` to `_config.yml` when a Formspree form is ready.
+{% endif %}
+
+The generated `THIRD_PARTY_NOTICES.md` records the pinned Agency theme and its license.
+{% endif %}
+
+## Browser dependencies and privacy
+
+Analytics are disabled by default for newly generated standalone sites.
+Configure only a tracking property that belongs to this site, if analytics
+are needed and the applicable privacy requirements have been addressed.
+
+{% if cfg.selection_supported and cfg.theme.family == "just_the_docs" %}
+Mermaid is disabled by default. No example page requires it.
+To enable diagrams, review a supported Mermaid release and store its
+browser bundle, required modules, and license notices in the site's
+version-controlled assets. Configure `mermaid.version` to match that
+release and `mermaid.path` to its site-relative entry point in
+`_config.yml`. Use the JavaScript module entry point for Mermaid 10 or
+newer. Do not configure a CDN fallback. Verify that diagrams actually
+render and that the browser makes no third-party requests before release.
+{% endif %}
+{% if cookiecutter.website_quality_checks | default("disabled") == "enabled" %}
+## Website quality verification
+
+The optional **Verify generated website quality** workflow checks a fresh
+production build, internal links and selected automated accessibility states.
+It is manually dispatched, has read-only repository permissions, and never
+deploys to GitHub Pages or Cloudflare. Commit a reviewed `Gemfile.lock` first.
+The workflow installs the locked browser tools and retains evidence for seven
+days. Chromium must launch with its sandbox enabled on the hosted runner.
+For a private repository, the optional manual capture_screenshots input
+also captures viewport and full-page images for each configured route
+and viewport, from the isolated local build only. Images are retained
+separately for one day after successful verification, with a manifest
+of source commit, source tree, sealed artifact digest and image hashes.
+Capture is disabled by default and rejected for public repositories.
+Verify a downloaded capture against its reviewed route configuration,
+source commit and tree, and sealed artifact digest from the verification
+evidence (not values trusted solely from the capture itself):
+
+```sh
+node scripts/pages-release/private-capture.mjs DIRECTORY \
+    .github/site-quality-routes.json COMMIT SOURCE_TREE ARTIFACT_TREE
+```
+Do not commit images or include them in deployed output. This is visual
+inspection evidence, not an automatic pixel baseline approval.
+Custom browser suites can use the same `scripts/pages-release/capture-image.mjs`
+primitive while retaining their own route coverage and artifact manifest.
+It captures CSS-pixel PNGs with a bounded page height, screenshot timeout,
+image size and integrity checks. Keep this helper and its tests synchronized
+with the originating template; retain its license and do not replace
+site-specific acceptance gates.
+Review `.github/site-quality-routes.json` to expand the selected routes;
+automated accessibility checks do not constitute full certification.
+The bundled verification utilities retain their individual SPDX licenses.
+
+{% endif %}
+{% if cookiecutter.cloudflare_recovery | default("disabled") == "enabled" %}
+## Optional Cloudflare recovery verification
+
+The manually dispatched recovery workflow is disabled unless the repository
+variable `CLOUDFLARE_BASELINE_RECOVERY_ENABLED` is explicitly `true`.
+It requires a separately administered HTTPS recovery controller with
+a reviewed origin in `CLOUDFLARE_RECOVERY_CONTROLLER_ORIGIN` and a
+`pages-recovery-verify` environment. Configure the controller's independent
+trust policy, exact repository and workflow identity, issuer keys and
+durable authorization state before enabling it. Its audience is the exact
+controller origin followed by `/recovery`.
+
+This client only requests six fixed recovery phases and reports their
+digests. It neither deploys nor rolls back a site, transfers recovery
+artifacts, stores provider credentials, or accepts arbitrary controller
+actions. A failed or uncertain request is never retried automatically.
+Inspect the independent controller state before attempting recovery again.
+The controller, initial baseline enrollment and hosted acceptance are
+separately reviewed requirements. Existing GitHub Pages and optional
+read-only quality checks are unchanged. The bundled recovery client retains
+its AGPL-3.0-or-later license, irrespective of the generated site license.
+
+{% endif %}
+## Local development
+
+With Docker and the Compose plugin installed, run from the directory
+containing the site Makefile (the standalone site root or `docs/jekyll`
+in an embedded project):
+
+```bash
+make run
+```
+
+Open [http://localhost:4000{{ cfg.values.baseurl }}/](http://localhost:4000{{ cfg.values.baseurl }}/).
+The preview uses Ruby 3.3 in a container, mounts the site source read-only,
+and serves a fresh production-mode build from a temporary directory. No host
+Ruby is required. Restart the preview after editing the source; the generated
+site is not modified while it is being served.
+The container uses your local user and group IDs to read private checkouts
+without changing file permissions.
+The first image build installs the gems; the pinned remote theme requires
+network access. Existing Gemfile.lock dependencies are preserved. For a
+new site without a lockfile, gems are resolved inside the image. Commit the
+reviewed Gemfile.lock before release so local and CI dependency versions match.
+
+Press Ctrl+C to stop the server, or use `make stop` to remove its container
+and network. Stop one preview before starting another on the same ports.
+For native development with Ruby 3.3, use `make ruby-install` and
+`make jekyll-serve`.
+
+## Contributing
+
+Issues and pull requests are welcome in the [GitHub repository]({{ cfg.values.repo_url }}).
+
+{# The site's README is not beside LICENSE.md, so the link names it in full. #}
+{{ license_macros.readme.create(
+  cfg.values.license,
+  cfg.markdown.copyright,
+  cfg.values.company,
+  cfg.values.email) | replace('](LICENSE.md)', '](' ~ cfg.values.license_url ~ ')') -}}
